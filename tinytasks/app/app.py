@@ -11,7 +11,7 @@ DB = {
     "port": int(os.getenv("DB_PORT", "5432")),
     "name": os.getenv("DB_NAME", "appdb"),
     "user": os.getenv("DB_USER", "appuser"),
-    "pass": os.getenv("DB_PASS", "changeme123"),
+    "pass": os.getenv("DB_PASSWORD") or os.getenv("DB_PASS"),
 }
 
 def get_conn():
@@ -104,6 +104,7 @@ def security_info():
         "env": {"HOSTNAME": os.getenv("HOSTNAME", "")}
     })
 
+init_db()
+
 if __name__ == "__main__":
-    init_db()
     app.run(host="0.0.0.0", port=8080)

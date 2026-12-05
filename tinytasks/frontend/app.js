@@ -1,4 +1,4 @@
-const API = 'http://localhost:8083';
+const API = '/api';
 
 function show(pageId){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
